@@ -1,8 +1,12 @@
 package com.ashlabs.photoduplicatefinder.service.metadata;
 
-import org.springframework.stereotype.Service;
+import com.ashlabs.photoduplicatefinder.entity.PhotoFile;
 
-@Service
-public class MetadataExtractionService {
+import java.io.IOException;
+import java.nio.file.Path;
+
+public interface MetadataExtractionService {
+
+    PhotoFile extract(Path path) throws IOException;
 
 }
