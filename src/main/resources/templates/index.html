@@ -1,13 +1,63 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Photo Duplicate Finder</title>
+
+  <title>Photo Duplicate Finder Pro</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
 </head>
-<body>
 
-<h1>Photo Duplicate Finder</h1>
+<body class="bg-light">
 
-<p>Application Started Successfully.</p>
+<div class="container mt-5">
+
+  <div class="card shadow">
+
+    <div class="card-header">
+
+      <h2>📷 Photo Duplicate Finder Pro</h2>
+
+    </div>
+
+    <div class="card-body">
+
+      <h5 class="text-success">
+        Ready to Scan
+      </h5>
+
+      <p>
+
+        Scan your drives to detect duplicate photos using
+        SHA-256 hashing.
+
+      </p>
+
+      <button
+          class="btn btn-primary btn-lg"
+          onclick="startScan()">
+
+        Start Scan
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  function startScan(){
+
+    fetch("/scan/start")
+    .then(r=>r.text())
+    .then(alert);
+
+  }
+
+</script>
 
 </body>
 </html>

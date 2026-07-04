@@ -1,19 +1,21 @@
 spring:
   datasource:
     url: jdbc:h2:file:./database/photofinder
-    driver-class-name: org.h2.Driver
     username: sa
     password:
-
-  h2:
-    console:
-      enabled: true
 
   jpa:
     hibernate:
       ddl-auto: update
 
-    show-sql: false
-
-server:
-  port: 8080
+scanner:
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - bmp
+    - gif
+    - tif
+    - tiff
+    - webp
+    - heic
