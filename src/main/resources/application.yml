@@ -1,20 +1,35 @@
 spring:
+  application:
+    name: DuplicatePhotoDelete
   datasource:
-    url: jdbc:h2:file:./database/photofinder
+    url: jdbc:h2:file:./data/photo-duplicate-finder
+    driver-class-name: org.h2.Driver
     username: sa
     password:
+
+  h2:
+    console:
+      enabled: true
 
   jpa:
     hibernate:
       ddl-auto: update
+    show-sql: false
+    open-in-view: false
 
 scanner:
-  extensions:
+  root-path: D:/
+  batch-size: 500
+  thread-count: 4
+  follow-links: false
+  skip-hidden: true
+
+  supported-extensions:
     - jpg
     - jpeg
     - png
-    - bmp
     - gif
+    - bmp
     - tif
     - tiff
     - webp
