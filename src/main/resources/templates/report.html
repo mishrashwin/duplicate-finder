@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate Photo Report</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Duplicate Photo Report</h1>
+        
+        <div class="summary">
+            <p><strong>Scanned Directory:</strong> <span th:text="${directory}"></span></p>
+            <p><strong>Total Files Scanned:</strong> <span th:text="${totalFiles}"></span></p>
+            <p><strong>Duplicate Groups Found:</strong> <span th:text="${duplicateGroups}"></span></p>
+            <p><strong>Total Space Wasted:</strong> <span th:text="${spaceWasted}"></span></p>
+        </div>
+        
+        <div class="actions">
+            <a href="/" class="btn">Back to Scanner</a>
+            <button id="deleteAll" class="btn btn-danger">Delete All Duplicates</button>
+        </div>
+        
+        <div class="duplicate-list">
+            <h2>Duplicate Groups</h2>
+            <div th:each="group : ${duplicateGroups}">
+                <div class="duplicate-group">
+                    <h3>Hash: <span th:text="${group.hash}"></span></h3>
+                    <p>Size: <span th:text="${group.size}"></span> bytes</p>
+                    
+                    <div class="files">
+                        <div th:each="file : ${group.files}" class="file-item">
+                            <input type="checkbox" class="file-checkbox" th:value="${file.id}">
+                            <span th:text="${file.path}"></span>
+                            <span class="file-size" th:text="${file.size}"></span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-danger delete-group" th:data-hash="${group.hash}">Delete Selected in Group</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script th:src="@{/js/report.js}"></script>
+</body>
+</html>
