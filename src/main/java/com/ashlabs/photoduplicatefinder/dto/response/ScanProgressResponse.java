@@ -2,36 +2,33 @@ package com.ashlabs.photoduplicatefinder.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-import java.time.LocalDateTime;
-
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class ScanProgressResponse {
 
-    private Long id;
+    private long foldersVisited;
 
-    private String fileName;
+    private long filesVisited;
 
-    private String extension;
+    private long imagesFound;
 
-    private String absolutePath;
+    private long imagesPersisted;
 
-    private Long fileSize;
+    private long skippedFiles;
 
-    private LocalDateTime createdDate;
+    private long errorFiles;
 
-    private LocalDateTime modifiedDate;
+    private String currentFolder;
 
-    private Integer width;
+    private String currentFile;
 
-    private Integer height;
+    private long elapsedTime;
 
-    private String sha256;
-
-    private Boolean duplicate;
 }

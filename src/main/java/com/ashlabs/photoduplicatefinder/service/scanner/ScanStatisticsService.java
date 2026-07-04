@@ -1,37 +1,25 @@
 package com.ashlabs.photoduplicatefinder.service.scanner;
 
-import lombok.Getter;
-import lombok.Setter;
+import com.ashlabs.photoduplicatefinder.model.ScanProgress;
 import org.springframework.stereotype.Service;
 
-import java.util.concurrent.atomic.AtomicLong;
-
-@Getter
-@Setter
 @Service
 public class ScanStatisticsService {
 
-    private AtomicLong totalFiles = new AtomicLong(0);
-
-    private AtomicLong imageFiles = new AtomicLong(0);
-
-    private AtomicLong skippedFiles = new AtomicLong(0);
-
-    public void incrementTotalFiles() {
-        totalFiles.incrementAndGet();
-    }
-
-    public void incrementImageFiles() {
-        imageFiles.incrementAndGet();
-    }
-
-    public void incrementSkippedFiles() {
-        skippedFiles.incrementAndGet();
-    }
+    private final ScanProgress progress = new ScanProgress();
 
     public void reset() {
-        totalFiles.set(0);
-        imageFiles.set(0);
-        skippedFiles.set(0);
+        progress.setFoldersVisited(0);
+        progress.setFilesVisited(0);
+        progress.setImagesFound(0);
+        progress.setImagesPersisted(0);
+        progress.setSkippedFiles(0);
+        progress.setErrorFiles(0);
+        progress.setStartTime(System.currentTimeMillis());
     }
+
+    public ScanProgress getProgress() {
+        return progress;
+    }
+
 }

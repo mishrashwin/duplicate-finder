@@ -2,24 +2,27 @@ package com.ashlabs.photoduplicatefinder.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class ScanSummaryResponse {
 
-    private String scanId;
+    private Long scanSessionId;
 
-    private String status;
+    private long totalFiles;
 
-    private Long totalFiles;
+    private long imageFiles;
 
-    private Long imageFiles;
+    private long skippedFiles;
 
-    private Long skippedFiles;
+    private long errorFiles;
 
-    private String message;
+    private long elapsedTime;
+
 }
