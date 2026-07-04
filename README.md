@@ -1,158 +1,160 @@
-# 📷 Photo Duplicate Finder Pro
+# 📸 Photo Duplicate Finder Pro
 
-> An enterprise-grade duplicate photo detection application built with **Java 21**, **Spring Boot**, **Thymeleaf**, and **JPA**. It intelligently scans your photo collections, detects exact and similar duplicates, and provides a beautiful web interface to safely review and reclaim disk space.
+> **An enterprise-grade duplicate photo detection application built with Java 21, Spring Boot, Thymeleaf, and JPA.**
+>
+> Safely identify and review duplicate photos using SHA-256 hashing, metadata analysis, and an intuitive web interface before reclaiming valuable disk space.
 
-![Java](https://img.shields.io/badge/Java-21-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen)
+![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen?logo=springboot)
+![Maven](https://img.shields.io/badge/Maven-3.9+-blue?logo=apachemaven)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Status](https://img.shields.io/badge/Status-Under%20Development-yellow)
 
 ---
 
-## 📖 Overview
+# 📖 Overview
 
-Managing thousands of photos across laptops, phones, external hard drives, and cloud backups often results in duplicate files consuming valuable storage.
+Managing photos across multiple devices often creates duplicate copies that consume significant storage space.
 
-**Photo Duplicate Finder Pro** is designed to solve this problem efficiently by identifying duplicate images using enterprise-grade techniques while ensuring **no accidental data loss**.
+**Photo Duplicate Finder Pro** helps users identify duplicate images using multiple detection strategies, beginning with **cryptographic SHA-256 hashing** for exact duplicate detection.
 
-Unlike traditional duplicate finders that rely only on filename or file size, this application uses **SHA-256 hashing** to guarantee that detected duplicates are truly identical.
+The application is designed with enterprise software engineering principles and is intended to serve as both a practical utility and a portfolio-quality Java project.
 
 ---
 
 # ✨ Features
 
-## Current Features
+## ✅ Current
 
-- Spring Boot Web Application
+- Spring Boot 3 Application
 - Modern Thymeleaf UI
-- REST API architecture
-- Scan endpoint
-- H2 Database Integration
-- Clean layered architecture
+- Bootstrap 5 Interface
+- REST API Architecture
+- H2 Database
+- Clean Layered Architecture
+- Maven Build
+- Java 21
 
 ---
 
-## Planned Features
+## 🚧 In Development
 
-### File Scanner
+- Recursive File Scanner
+- Image Metadata Extraction
+- SHA-256 Hash Generator
+- Duplicate Detection Engine
+- Scan Progress Tracking
+- Statistics Dashboard
+
+---
+
+## 🎯 Planned Features
+
+### File Scanning
 
 - Recursive folder scanning
 - Multi-drive support
-- Configurable scan locations
-- Configurable image extensions
-- Progress tracking
 - Resume interrupted scans
-
----
+- Configurable image extensions
+- Ignore system folders
+- Batch processing
 
 ### Duplicate Detection
 
-- Same filename detection
-- Same filename + size detection
-- SHA-256 exact duplicate detection
+- Same filename
+- Same filename + size
+- Exact duplicate detection (SHA-256)
 - Similar image detection (Perceptual Hash)
 
----
-
-### Metadata Extraction
+### Metadata
 
 - Image dimensions
 - File size
-- File extension
-- Date created
-- Date modified
-- EXIF metadata
-- Camera model
-- GPS location (optional)
+- Created date
+- Modified date
+- EXIF information
+- Camera details
+- GPS metadata (optional)
 
----
+### Reports
 
-### Smart Recommendation Engine
-
-Automatically recommends which file to keep based on:
-
-- Original folder
-- Oldest creation date
-- Highest resolution
-- Presence of EXIF metadata
-- User-defined priority folders
-
----
-
-### Report Generation
-
-- Interactive HTML report
-- CSV export
-- Excel export
-- JSON export
-
----
+- HTML Report
+- CSV Export
+- Excel Export
+- JSON Export
 
 ### User Interface
 
-- Live progress bar
-- Statistics dashboard
-- Thumbnail gallery
-- Folder explorer
+- Live Progress Bar
+- Dashboard
+- Thumbnail Gallery
 - Search
 - Filters
 - Sorting
-
----
+- Dark Mode (Planned)
 
 ### Safe Cleanup
 
-- Review before deleting
-- Generate delete script
-- Move duplicates to quarantine
-- Recover deleted files
+- Duplicate Review
+- Quarantine Folder
+- Delete Script Generation
+- Restore Support
 
 ---
 
 # 🏗️ Architecture
 
 ```
-Browser
-    │
-    ▼
-Spring Boot
-    │
-    ▼
-Controller Layer
-    │
-    ▼
-Service Layer
-    │
-    ├───────────────┐
-    ▼               ▼
-Scanner        Metadata Reader
-    │               │
-    └──────┬────────┘
-           ▼
-      Hash Generator
-           ▼
-    Duplicate Engine
-           ▼
- Recommendation Engine
-           ▼
- Report Generator
+                  Browser
+                     │
+                     ▼
+             Spring Boot MVC
+                     │
+          ┌──────────┴──────────┐
+          ▼                     ▼
+     Web Controller      REST Controller
+          │
+          ▼
+     Application Service
+          │
+ ┌────────┼─────────┬───────────┐
+ ▼        ▼         ▼           ▼
+Scanner Metadata  Hash      Report
+Service Service  Service    Service
+          │
+          ▼
+Duplicate Detection Engine
+          │
+          ▼
+Repository Layer
+          │
+          ▼
+Database
 ```
+
+The project follows:
+
+- Layered Architecture
+- SOLID Principles
+- Single Responsibility Principle
+- Constructor Injection
+- Clean Code Practices
 
 ---
 
-# 🛠️ Technology Stack
+# 🛠 Technology Stack
 
 | Technology | Purpose |
 |------------|----------|
-| Java 21 | Core language |
+| Java 21 | Programming Language |
 | Spring Boot | Backend Framework |
-| Spring MVC | REST & Web |
-| Spring Data JPA | Database Access |
+| Spring MVC | Web Layer |
+| Spring Data JPA | Persistence |
 | Thymeleaf | Server-side UI |
+| Bootstrap 5 | Responsive Design |
 | H2 Database | Development Database |
-| SQLite | Production Cache (Planned) |
-| Maven | Build Tool |
-| Bootstrap 5 | Responsive UI |
+| SQLite *(Planned)* | Production Cache |
+| Maven | Dependency Management |
 | Lombok | Boilerplate Reduction |
 
 ---
@@ -160,28 +162,28 @@ Scanner        Metadata Reader
 # 📂 Project Structure
 
 ```
-src
-├── main
-│   ├── java
-│   │   └── com.lifka.photoduplicatefinder
-│   │       ├── config
-│   │       ├── controller
-│   │       ├── dto
-│   │       ├── entity
-│   │       ├── repository
-│   │       ├── scheduler
-│   │       ├── service
-│   │       │   ├── scanner
-│   │       │   ├── hash
-│   │       │   ├── metadata
-│   │       │   ├── thumbnail
-│   │       │   └── report
-│   │       └── util
-│   │
-│   └── resources
-│       ├── static
-│       ├── templates
-│       └── application.yml
+photo-duplicate-finder
+│
+├── docs
+│   ├── API.md
+│   ├── ARCHITECTURE.md
+│   ├── CHANGELOG.md
+│   ├── CONTRIBUTING.md
+│   ├── DATABASE.md
+│   ├── FAQ.md
+│   ├── ROADMAP.md
+│   └── SCREENSHOTS.md
+│
+├── src
+│   ├── main
+│   │   ├── java
+│   │   └── resources
+│   └── test
+│
+├── README.md
+├── LICENSE
+├── pom.xml
+└── .gitignore
 ```
 
 ---
@@ -196,7 +198,7 @@ src
 
 ---
 
-## Clone
+## Clone Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/photo-duplicate-finder.git
@@ -220,7 +222,7 @@ mvn spring-boot:run
 
 ---
 
-Open
+Open your browser:
 
 ```
 http://localhost:8080
@@ -228,79 +230,52 @@ http://localhost:8080
 
 ---
 
-# 📈 Development Roadmap
+# 📊 Development Roadmap
 
-## Version 1.0
+| Version | Status |
+|----------|--------|
+| Spring Boot Setup | ✅ |
+| Scanner Engine | 🚧 |
+| Metadata Extraction | ⏳ |
+| SHA-256 Hashing | ⏳ |
+| Duplicate Detection | ⏳ |
+| HTML Report | ⏳ |
+| Thumbnail Gallery | ⏳ |
+| Smart Recommendation Engine | ⏳ |
+| Similar Image Detection | ⏳ |
 
-- [x] Spring Boot setup
-- [x] Basic UI
-- [x] Scan endpoint
-- [ ] Recursive scanner
-- [ ] Metadata extraction
-- [ ] Database persistence
-
----
-
-## Version 1.1
-
-- [ ] SHA-256 hashing
-- [ ] Exact duplicate detection
-- [ ] Progress tracking
-- [ ] Statistics dashboard
+See the complete roadmap in **docs/ROADMAP.md**.
 
 ---
 
-## Version 1.2
+# 📈 Future Enhancements
 
-- [ ] Thumbnail generation
-- [ ] Interactive HTML report
-- [ ] Search & filters
-
----
-
-## Version 1.3
-
-- [ ] Smart recommendation engine
-- [ ] SQLite cache
-- [ ] Resume scans
-
----
-
-## Version 2.0
-
-- [ ] Similar image detection
-- [ ] Face grouping
-- [ ] AI-assisted duplicate recommendations
-
----
-
-# 📊 Future Enhancements
-
-- Docker support
-- Multi-threaded hashing
 - Virtual Threads (Java 21)
-- Scheduled scans
-- Email reports
-- Dark mode
-- Drag & Drop support
-- Windows executable
-- Linux support
-- macOS support
+- Multi-threaded Hashing
+- SQLite Cache
+- Docker Support
+- Windows Executable
+- Linux Support
+- macOS Support
+- Scheduled Scans
+- Email Reports
+- AI-assisted Similar Image Detection
 
 ---
 
 # 🤝 Contributing
 
-Contributions are welcome.
+Contributions are welcome!
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Open a Pull Request
+Please read:
+
+- docs/CONTRIBUTING.md
+
+before submitting a Pull Request.
 
 ---
 
-# 📜 License
+# 📄 License
 
 This project is licensed under the MIT License.
 
@@ -310,8 +285,26 @@ This project is licensed under the MIT License.
 
 **Ashwin Mishra**
 
-Senior Java Developer | Spring Boot | Java 21 | System Design | Enterprise Application Development
+Senior Java Developer
+
+- Java
+- Spring Boot
+- REST APIs
+- System Design
+- Enterprise Application Development
 
 ---
 
-⭐ If you find this project useful, please consider giving it a Star.
+# ⭐ Support
+
+If you find this project useful, please consider giving it a ⭐ on GitHub.
+
+It helps others discover the project and motivates further development.
+
+---
+
+# 📌 Project Status
+
+🚧 **This project is actively under development.**
+
+The initial release focuses on building a high-performance scanning engine capable of processing hundreds of thousands of images efficiently while maintaining a clean and extensible architecture.

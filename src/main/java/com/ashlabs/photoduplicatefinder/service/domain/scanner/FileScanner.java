@@ -1,4 +1,4 @@
-package com.ashlabs.photoduplicatefinder.service.scanner;
+package com.ashlabs.photoduplicatefinder.service.domain.scanner;
 
 import org.springframework.stereotype.Component;
 
